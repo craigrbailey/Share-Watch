@@ -598,7 +598,7 @@ final class ShareWatchModel {
         for name in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification] {
             observerTokens.append(
                 center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                    Task { @MainActor in
+                    Task { @MainActor [weak self] in
                         await self?.refreshAvailableVolumes()
                         await self?.checkAllNow()
                     }
@@ -612,7 +612,7 @@ final class ShareWatchModel {
                 object: nil,
                 queue: .main
             ) { [weak self] _ in
-                Task { @MainActor in
+                Task { @MainActor [weak self] in
                     self?.isSleeping = true
                     self?.sleepStartedAt = Date()
                 }
@@ -625,7 +625,7 @@ final class ShareWatchModel {
                 object: nil,
                 queue: .main
             ) { [weak self] _ in
-                Task { @MainActor in
+                Task { @MainActor [weak self] in
                     guard let self else { return }
                     if let sleepStartedAt = self.sleepStartedAt {
                         let suspendedDuration = Date().timeIntervalSince(sleepStartedAt)
