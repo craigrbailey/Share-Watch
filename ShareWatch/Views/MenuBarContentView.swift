@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 
+@MainActor
 struct MenuBarContentView: View {
     let model: ShareWatchModel
 
@@ -96,4 +97,3 @@ struct MenuBarContentView: View {
         }
     }
 }
-

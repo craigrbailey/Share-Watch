@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 
+@MainActor
 struct SettingsView: View {
     @Bindable var model: ShareWatchModel
     @State private var showingAddShare = false
@@ -112,7 +113,7 @@ struct SettingsView: View {
                     "Check and retry every",
                     selection: Binding(
                         get: { model.checkInterval },
-                        set: model.updateCheckInterval
+                        set: { model.updateCheckInterval($0) }
                     )
                 ) {
                     Text("5 seconds").tag(TimeInterval(5))
@@ -126,7 +127,7 @@ struct SettingsView: View {
                     "Notify after",
                     selection: Binding(
                         get: { model.notificationDelay },
-                        set: model.updateNotificationDelay
+                        set: { model.updateNotificationDelay($0) }
                     )
                 ) {
                     Text("30 seconds").tag(TimeInterval(30))
@@ -148,7 +149,7 @@ struct SettingsView: View {
                     "Launch at Login",
                     isOn: Binding(
                         get: { model.launchAtLoginEnabled },
-                        set: model.setLaunchAtLogin
+                        set: { model.setLaunchAtLogin($0) }
                     )
                 )
 
@@ -156,7 +157,7 @@ struct SettingsView: View {
                     "Pause all monitoring",
                     isOn: Binding(
                         get: { model.isGloballyPaused },
-                        set: model.setGloballyPaused
+                        set: { model.setGloballyPaused($0) }
                     )
                 )
             }
@@ -174,7 +175,7 @@ struct SettingsView: View {
                         "macOS notifications",
                         isOn: Binding(
                             get: { model.localNotificationsEnabled },
-                            set: model.setLocalNotificationsEnabled
+                            set: { model.setLocalNotificationsEnabled($0) }
                         )
                     )
 

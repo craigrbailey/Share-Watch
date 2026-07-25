@@ -1,5 +1,6 @@
 import SwiftUI
 
+@MainActor
 struct WebhookSettingsView: View {
     let model: ShareWatchModel
 
@@ -123,4 +124,3 @@ struct WebhookSettingsView: View {
         }
     }
 }
-

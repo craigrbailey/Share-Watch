@@ -1,5 +1,6 @@
 import SwiftUI
 
+@MainActor
 struct ShareSettingsRow: View {
     let model: ShareWatchModel
     let share: ShareConfiguration
@@ -91,4 +92,3 @@ struct ShareSettingsRow: View {
         }
     }
 }
-

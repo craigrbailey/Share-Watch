@@ -1,10 +1,10 @@
 import AppKit
 import SwiftUI
 
+@MainActor
 struct MenuBarLabelView: View {
     let model: ShareWatchModel
 
-    @Environment(\.openSettings) private var openSettings
     @State private var didOfferOnboarding = false
 
     var body: some View {
@@ -15,9 +15,12 @@ struct MenuBarLabelView: View {
                 guard !model.onboardingComplete, !didOfferOnboarding else { return }
                 didOfferOnboarding = true
                 try? await Task.sleep(nanoseconds: 500_000_000)
-                openSettings()
+                NSApp.sendAction(
+                    Selector(("showSettingsWindow:")),
+                    to: nil,
+                    from: nil
+                )
                 NSApp.activate(ignoringOtherApps: true)
             }
     }
 }
-
