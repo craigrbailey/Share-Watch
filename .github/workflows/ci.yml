@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: >-
+          xcodebuild -quiet
+          -project ShareWatch.xcodeproj
+          -scheme ShareWatch
+          -configuration Debug
+          -destination 'platform=macOS'
+          -derivedDataPath build/CIDerivedData
+          test
